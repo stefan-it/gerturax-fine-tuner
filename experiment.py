@@ -13,7 +13,6 @@ from flair.trainers.plugins.loggers.tensorboard import TensorboardLogger
 
 from pathlib import Path
 
-from awesome_tagesschau_topic_classification_dataset import AWESOME_TAGESSCHAU_TOPIC_CLASSIFICATION
 from conll03_german_original_dataset import CONLL_03_GERMAN_ORIGINAL
 from conll03_german_revised_dataset import CONLL_03_GERMAN_REVISED
 from germeval14_no_wikipedia_dataset import NER_GERMEVAL_2014_NO_WIKIPEDIA
@@ -49,7 +48,6 @@ def run_experiment(experiment_configuration: ExperimentConfiguration) -> str:
     # - ner/germeval14_no_wiki
     # - sentiment/germeval18_coarse
     # - sentiment/germeval18_fine
-    # - topic/awesome_tagesschau
 
     label_type = None
 
@@ -236,8 +234,6 @@ def run_experiment(experiment_configuration: ExperimentConfiguration) -> str:
             corpus = GERMEVAL_2018_OFFENSIVE_LANGUAGE(fine_grained_classes=True)
         elif "coarse" in experiment_configuration.task:
             corpus = GERMEVAL_2018_OFFENSIVE_LANGUAGE()
-        elif "awesome_tagesschau" in experiment_configuration.task:
-            corpus = AWESOME_TAGESSCHAU_TOPIC_CLASSIFICATION()
 
         label_dict = corpus.make_label_dictionary(label_type=label_type)
 
